@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+examples/sample_recording.json
+examples/output_dataset.json
+.DS_Store
