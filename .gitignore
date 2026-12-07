@@ -6,3 +6,13 @@ venv/
 examples/sample_recording.json
 examples/output_dataset.json
 .DS_Store
+
+# large data lives in GitHub Release assets, not git
+data/*.json
+!data/manifest.json
+!data/dataset_config.json
+release_assets/
+training/node_modules/
+training/tfjs_model_*/
+training/model_config_*.json
+training/labels_*.json

@@ -1,0 +1,18 @@
+{
+  "repo": "sruthisureshkumar-arch/synthetic-data-augmentationml",
+  "release_tag": "data-v1",
+  "assets": [
+    {
+      "name": "training_data_real.json.gz",
+      "rows": 164670,
+      "bytes": 40157981,
+      "sha256": "07583c217e96a5af919e2e3d0dc14bc76ea6a88a1ddf44c22c46bc51963d33cc"
+    },
+    {
+      "name": "bad_form_samples.json.gz",
+      "rows": 29600,
+      "bytes": 7340082,
+      "sha256": "6ae87a321e19b31f71af847155c5b397ef486be5aef1d10e1921a02026e4f398"
+    }
+  ]
+}
