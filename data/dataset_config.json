@@ -1,16 +1,82 @@
 {
-  "schema": {"row": ["poseName", "stepIndex", "label", "features[99]", "imuFeatures[6]"],
-             "label": "<poseName>_Step<stepIndex>", "features": "hip-centered, torso-scale-normalized MediaPipe landmarks (33 x xyz)"},
+  "schema": {
+    "row": [
+      "poseName",
+      "stepIndex",
+      "label",
+      "features[99]",
+      "imuFeatures[6]"
+    ],
+    "label": "<poseName>_Step<stepIndex>",
+    "features": "hip-centered, torso-scale-normalized MediaPipe landmarks (33 x xyz)"
+  },
   "augmentation": {
-    "common": {"jitter_std": 0.015, "mark_synthetic": true},
+    "common": {
+      "jitter_std": 0.015,
+      "mark_synthetic": true
+    },
     "per_pose": [
-      {"pose": "Crocodile",   "target_per_label": 1700, "max_multiplier": 10, "seed": 100},
-      {"pose": "Cobra",       "target_per_label": 1400, "max_multiplier": 10, "seed": 101},
-      {"pose": "Half Camel",  "target_per_label": 1050, "max_multiplier": 10, "seed": 102},
-      {"pose": "Twisted",     "target_per_label": 1050, "max_multiplier": 10, "seed": 103},
-      {"pose": "Half Plough", "target_per_label": 1500, "max_multiplier": 6,  "seed": 104},
-      {"pose": "Corpse",      "target_per_label": 1500, "max_multiplier": 6,  "seed": 105}
+      {
+        "pose": "Crocodile",
+        "target_per_label": 1700,
+        "max_multiplier": 10,
+        "seed": 100
+      },
+      {
+        "pose": "Cobra",
+        "target_per_label": 1400,
+        "max_multiplier": 10,
+        "seed": 101
+      },
+      {
+        "pose": "Half Camel",
+        "target_per_label": 1050,
+        "max_multiplier": 10,
+        "seed": 102
+      },
+      {
+        "pose": "Twisted",
+        "target_per_label": 1050,
+        "max_multiplier": 10,
+        "seed": 103
+      },
+      {
+        "pose": "Half Plough",
+        "target_per_label": 1500,
+        "max_multiplier": 6,
+        "seed": 104
+      },
+      {
+        "pose": "Corpse",
+        "target_per_label": 1500,
+        "max_multiplier": 6,
+        "seed": 105
+      }
     ]
   },
-  "bad_form": {"per_label": 200, "min_deg": 10, "max_deg": 40, "include_correct": true, "seed": 7}
+  "bad_form": {
+    "per_label": 200,
+    "min_deg": 10,
+    "max_deg": 40,
+    "include_correct": true,
+    "seed": 7
+  },
+  "bad_form_additional": {
+    "seed": 21,
+    "joints": "all 12",
+    "mix": {
+      "mild_lt15": 0.2,
+      "moderate_15_25": 0.36,
+      "severe_gt25": 0.44
+    },
+    "extra_per_pose": {
+      "Tadasana": 800,
+      "Pada-hastasana": 800,
+      "Ardha Cakrasana": 800,
+      "Parivritta": 800,
+      "(Triangle Pose)": 600,
+      "Vrkasana": 1000,
+      "Katichakrasana": 1000
+    }
+  }
 }

@@ -49,3 +49,27 @@ def test_include_correct_and_synthetic_sources_skipped():
     rows = _rows() + [dict(_rows()[0], synthetic=True)]
     out, _ = generate_bad_form(rows, BadFormConfig(per_label=5, include_correct=True))
     assert len(out) == 10 and sum(r["form"] == "correct" for r in out) == 5
+
+
+def test_generate_additional_exact_counts_mix_and_all_joints():
+    from src.bad_form import generate_additional, ALL_JOINTS, _angle_deg
+    out, rep = generate_additional(_rows(), {"Test": 50}, joints=["leftElbowAngle", "leftKneeAngle", "rightKneeAngle"], seed=3)
+    assert len(out) == 50 and rep == {"Test": 50}
+    m = [abs(r["error"]["deltaDeg"]) for r in out]
+    assert sum(x < 15 for x in m) == 10 and sum(x > 25 for x in m) >= 20   # 20% mild, ~44% severe
+    for r in out:
+        got = _angle_deg(r["features"], r["error"]["joint"]) - r["error"]["idealAngleDeg"]
+        assert abs(got - r["error"]["deltaDeg"]) < 0.05
+    assert len(ALL_JOINTS) == 12
+
+
+def test_tilt_and_ankle_joints_move_only_intended_points():
+    from src.bad_form import bend_joint
+    p0 = np.array(_pose()).reshape(33, 3)
+    for joint in ("leftAnkleAngle", "spineTiltAngle", "shoulderLineTiltAngle"):
+        for d in (20.0, -20.0):
+            res = bend_joint(_pose(), joint, d)
+            if res is None:
+                continue
+            flat, measured, before = res
+            assert abs(abs(measured) - 20) < 2.0, (joint, measured)

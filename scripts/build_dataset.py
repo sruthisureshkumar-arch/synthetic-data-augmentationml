@@ -11,7 +11,7 @@ import argparse, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from src.augment import AugmentConfig, augment_dataset
-from src.bad_form import BadFormConfig, generate_bad_form
+from src.bad_form import BadFormConfig, generate_bad_form, generate_additional
 
 
 def main():
@@ -46,6 +46,13 @@ def main():
                                      max_deg=b["max_deg"], include_correct=b["include_correct"], seed=b["seed"]))
         json.dump(out, open(os.path.join(a.data_dir, "bad_form_samples.json"), "w"))
         print(f"💾 bad_form_samples.json ({len(out)})")
+
+        extra = cfg.get("bad_form_additional")
+        if extra:
+            add, rep = generate_additional(rows, extra["extra_per_pose"], seed=extra["seed"])
+            json.dump(add, open(os.path.join(a.data_dir, "bad_form_additional.json"), "w"))
+            json.dump(out + add, open(os.path.join(a.data_dir, "bad_form_samples_v2.json"), "w"))
+            print(f"💾 bad_form_additional.json ({len(add)}) + bad_form_samples_v2.json ({len(out) + len(add)})")
 
 
 if __name__ == "__main__":
